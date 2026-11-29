@@ -195,6 +195,7 @@
     materialComposition:
       Glass: 500 # 5 sheets, same as from welding it
   - type: ToolRefinable
+    qualityNeeded: Sawing
     refineResult: !Clear
     - id: SheetGlass5 # 5x so its not a total waste of time making it
 
