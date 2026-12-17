@@ -186,7 +186,7 @@
   parent: BaseDemonRune
   id: MajorDemonRune
   name: major summoning circle
-  description: A rune used to summon major demons.
+  description: A rune used to summon extremely dangerous major demons. Do not construct this if you are not prepared.
   components:
   - type: Sprite
     sprite: _Trauma/Structures/Runes/major.rsi
@@ -198,6 +198,7 @@
   - type: Construction
     graph: MajorSummoning
   - type: RandomDemonSpawner
+    hostileChance: 0.75 # Major demons are more hostile
     demons:
     - MajorDemonGhost
     - MajorDemonBosche
