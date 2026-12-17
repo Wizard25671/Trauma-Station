@@ -1471,7 +1471,7 @@
             max: 1
           MagicInkAshartine: # Sharpness
             min: 2
-            max: 3
+            max: 2
   - type: MobThresholds
     thresholds:
       400: Dead
