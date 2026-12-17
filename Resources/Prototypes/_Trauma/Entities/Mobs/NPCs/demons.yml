@@ -1466,7 +1466,7 @@
           DemonSoulFragment:
             min: 4
             max: 6
-          ButcherCleaver:
+          ButchCleaver:
             min: 1
             max: 1
           MagicInkAshartine: # Sharpness
