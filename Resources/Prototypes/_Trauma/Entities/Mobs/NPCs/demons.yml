@@ -1387,6 +1387,7 @@
     maxInstability: 200
     defaultMutations: # Have to add the others or else heat adaptation just overrides
       MutationHeatAdaptation: 1
+      MutationInternalMartyrdom: 0.1
       MutationSpatialInstability: 0.1
       MutationAntiGlow: 0.1
       MutationTelekinesis: 0.1
