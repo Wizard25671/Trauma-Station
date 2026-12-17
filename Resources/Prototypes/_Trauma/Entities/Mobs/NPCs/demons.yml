@@ -39,11 +39,16 @@
     - Alive
     damage:
       types:
-        Heat: -1
-        Blunt: -1
-        Slash: -1
-        Piercing: -1
-        Ballistic: -1
+        Heat: -0.75
+        Blunt: -0.75
+        Slash: -0.75
+        Piercing: -0.75
+        Ballistic: -0.75
+        Shock: -1
+        Cold: -1
+        Poison: -1
+        Radiation: -1
+        Holy: -0.25
   - type: Bloodstream
     bloodReferenceSolution:
       reagents:
@@ -88,6 +93,7 @@
     horizontalRotation: 90
   - type: Targeting
   - type: Mutatable
+    maxInstability: 200
     defaultMutations:
       MutationInternalMartyrdom: 0.1
       MutationSpatialInstability: 0.1
@@ -104,6 +110,9 @@
       MutationAcromegaly: 0.1
       MutationGigantism: 0.1
       MutationInsulated: 0.5
+      MutationPyrokinesis: 0.1
+      MutationCryokinesis: 0.1
+      MutationChameleon: 0.1
   - type: WarpPoint
   - type: PointLight
     radius: 0
@@ -152,12 +161,11 @@
   - type: Sprite
     sprite: _Trauma/Mobs/Monsters/Demons/guy.rsi
   - type: MeleeWeapon
-    range: 1
     soundHit:
       path: /Audio/Effects/demon_attack1.ogg
     damage:
       types:
-        Slash: 5
+        Blunt: 5
     animation: WeaponArcFist
     altDisarm: true
     canWideSwing: false
@@ -174,6 +182,9 @@
           DemonSoulFragment:
             min: 0
             max: 1
+  - type: MobThresholds
+    thresholds:
+      50: Dead
   - type: Solution
     id: melee
     solution:
@@ -219,6 +230,9 @@
           DemonSoulFragment:
             min: 0
             max: 1
+  - type: MobThresholds
+    thresholds:
+      100: Dead
 
 - type: entity
   parent: [ BaseDemon, InventoryBase ]
@@ -251,6 +265,9 @@
           DemonSoulFragment:
             min: 0
             max: 1
+  - type: MobThresholds
+    thresholds:
+      100: Dead
   - type: Crawler
   - type: Inventory
     templateId: demon
@@ -303,6 +320,9 @@
           MaterialHideCorgi:
             min: 1
             max: 1
+  - type: MobThresholds
+    thresholds:
+      50: Dead
   - type: MovementSpeedModifier
     baseWalkSpeed: 7.5
     baseSprintSpeed: 1.5
@@ -337,6 +357,9 @@
           DemonSoulFragment:
             min: 0
             max: 1
+  - type: MobThresholds
+    thresholds:
+      100: Dead
   - type: Crawler
   - type: Inventory
     templateId: demon
@@ -429,6 +452,9 @@
           DemonSoulFragment:
             min: 0
             max: 1
+  - type: MobThresholds
+    thresholds:
+      100: Dead
   - type: Crawler
   - type: Inventory
     templateId: demon
@@ -460,7 +486,7 @@
     sprite: _Trauma/Mobs/Monsters/Demons/smolcentifiend.rsi
   - type: MeleeWeapon
     animation: WeaponArcBite
-    range: 1
+    range: 1.25
     soundHit:
       path: /Audio/Effects/demon_attack1.ogg
     damage:
@@ -481,17 +507,22 @@
           DemonSoulFragment:
             min: 1
             max: 2
+  - type: MobThresholds
+    thresholds:
+      35: Dead
   - type: Solution
     id: melee
     solution:
-      maxVol: 10
+      maxVol: 20
   - type: SolutionRegeneration
     generated:
       reagents:
       - ReagentId: UnstableCompound
         Quantity: 1
+      - ReagentId: Mold
+        Quantity: 1
   - type: MeleeChemicalInjector
-    transferAmount: 1
+    transferAmount: 2
     solution: melee
 
 - type: entity
@@ -536,6 +567,9 @@
           DemonSoulFragment:
             min: 0
             max: 1
+  - type: MobThresholds
+    thresholds:
+      35: Dead
   - type: Bloodstream
     bloodReferenceSolution:
       reagents:
@@ -553,7 +587,7 @@
   - type: Sprite
     sprite: _Trauma/Mobs/Monsters/Demons/centifiend.rsi
   - type: MeleeWeapon
-    range: 1
+    range: 1.6
     soundHit:
       path: /Audio/Effects/demon_attack1.ogg
     damage:
@@ -574,6 +608,13 @@
           DemonSoulFragment:
             min: 1
             max: 3
+  - type: MobThresholds
+    thresholds:
+      150: Dead
+  - type: SlowOnDamage
+    speedModifierThresholds:
+      90: 0.7
+      125: 0.5
   - type: Solution
     id: melee
     solution:
@@ -620,6 +661,13 @@
           DemonSoulFragment:
             min: 1
             max: 3
+  - type: MobThresholds
+    thresholds:
+      200: Dead
+  - type: SlowOnDamage
+    speedModifierThresholds:
+      100: 0.7
+      150: 0.5
 
 - type: entity
   parent: BaseDemon
@@ -631,7 +679,8 @@
     sprite: _Trauma/Mobs/Monsters/Demons/hamlet.rsi
     drawdepth: SmallMobs
   - type: MeleeWeapon
-    range: 1
+    range: 1.25
+    attackRate: 2
     soundHit:
       path: /Audio/Effects/demon_attack1.ogg
     damage:
@@ -652,6 +701,9 @@
           DemonSoulFragment:
             min: 1
             max: 2
+  - type: MobThresholds
+    thresholds:
+      25: Dead
   - type: MovementSpeedModifier
     baseWalkSpeed: 3.5
     baseSprintSpeed: 5.5
@@ -706,6 +758,9 @@
           DemonSoulFragment:
             min: 2
             max: 3
+  - type: MobThresholds
+    thresholds:
+      75: Dead
   - type: Solution
     id: melee
     solution:
@@ -728,7 +783,6 @@
   - type: Sprite
     sprite: _Trauma/Mobs/Monsters/Demons/abomination.rsi
   - type: MeleeWeapon
-    range: 1
     soundHit:
       path: /Audio/Effects/demon_attack1.ogg
     damage:
@@ -749,6 +803,13 @@
           DemonSoulFragment:
             min: 1
             max: 3
+  - type: MobThresholds
+    thresholds:
+      200: Dead
+  - type: SlowOnDamage
+    speedModifierThresholds:
+      100: 0.7
+      150: 0.5
   - type: Gun
     projectileSpeed: 20
     fireRate: 0.5
@@ -798,6 +859,9 @@
           DemonSoulFragment:
             min: 1
             max: 2
+  - type: MobThresholds
+    thresholds:
+      100: Dead
   - type: MovementSpeedModifier
     baseWalkSpeed: 5
     baseSprintSpeed: 7
@@ -813,18 +877,20 @@
   - type: MeleeWeapon
     range: 3
     soundHit:
-      path: /Audio/Effects/demon_attack1.ogg
+      collection: ShadowDemonPunch
+    animation: WeaponArcShadowClaw
     damage:
       types:
         Slash: 10
         Asphyxiation: 5
+        Cold: 5
     altDisarm: true
     canWideSwing: false
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 100
+        damage: 125
       behaviors:
       - !type:GibBehavior
         recursive: false
@@ -833,6 +899,13 @@
           DemonSoulFragment:
             min: 1
             max: 2
+  - type: MobThresholds
+    thresholds:
+      125: Dead
+  - type: SlowOnDamage
+    speedModifierThresholds:
+      80: 0.7
+      100: 0.5
 # Major demons
 
 - type: entity
@@ -867,19 +940,35 @@
           DemonSoulFragment:
             min: 4
             max: 5
+          IngotGold:
+            min: 30
+            max: 60
+          FishingRodGolden:
+            min: 1
+            max: 1
+          ClothingMaskGoldenCursed:
+            min: 1
+            max: 2
+  - type: MobThresholds
+    thresholds:
+      275: Dead
+  - type: SlowOnDamage
+    speedModifierThresholds:
+      137: 0.7
+      206: 0.5
   - type: Solution
     id: melee
     solution:
-      maxVol: 10
+      maxVol: 32
   - type: SolutionRegeneration
     generated:
       reagents:
       - ReagentId: Gold
-        Quantity: 50
+        Quantity: 28
       - ReagentId: Hemorrhinol
-        Quantity: 7
+        Quantity: 4
   - type: MeleeChemicalInjector
-    transferAmount: 57
+    transferAmount: 32
     solution: melee
   - type: ActionGrant
     actions:
@@ -918,6 +1007,25 @@
           DemonSoulFragment:
             min: 5
             max: 6
+          SpearBone:
+            min: 2
+            max: 3
+          BoneAxe:
+            min: 1
+            max: 1
+          ClothingOuterArmorBone:
+            min: 1
+            max: 1
+          ClothingHeadHelmetBone:
+            min: 1
+            max: 1
+  - type: MobThresholds
+    thresholds:
+      400: Dead
+  - type: SlowOnDamage
+    speedModifierThresholds:
+      200: 0.7
+      300: 0.5
   - type: Solution
     id: melee
     solution:
@@ -966,6 +1074,22 @@
           DemonSoulFragment:
             min: 4
             max: 5
+          ClothingMaskGoldenCursed:
+            min: 1
+            max: 1
+          MagicInkUnden: # Sentience
+            min: 2
+            max: 3
+          MadCarving:
+            min: 1
+            max: 1
+  - type: MobThresholds
+    thresholds:
+      300: Dead
+  - type: SlowOnDamage
+    speedModifierThresholds:
+      150: 0.7
+      225: 0.5
   - type: ActionGrant
     actions:
     - ActionDemonRepulse
@@ -1000,6 +1124,25 @@
           DemonSoulFragment:
             min: 3
             max: 5
+          AnomalyCoreFlesh:
+            min: 2
+            max: 2
+          FoodMeatDragon:
+            min: 2
+            max: 3
+          MagicInkNocimat: # Unbreaking
+            min: 1
+            max: 2
+  - type: MobThresholds
+    thresholds:
+      1250: Dead
+  - type: SlowOnDamage
+    speedModifierThresholds:
+      625: 0.7
+      937: 0.5
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2
+    baseSprintSpeed: 3.1 # Fixed its slowdown on damage so it got a speed nerf as compensation
   - type: Devourer
     foodPreferenceWhitelist:
       components:
@@ -1051,6 +1194,19 @@
           DemonSoulFragment:
             min: 3
             max: 5
+          SyringePoisonFent:
+            min: 1
+            max: 3
+          MagicInkStargallink: # Poison
+            min: 1
+            max: 1
+  - type: MobThresholds
+    thresholds:
+      300: Dead
+  - type: SlowOnDamage
+    speedModifierThresholds:
+      150: 0.7
+      225: 0.5
   - type: MovementIgnoreGravity
   - type: Solution
     id: melee
@@ -1080,12 +1236,12 @@
   - type: Sprite
     sprite: _Trauma/Mobs/Monsters/Demons/hanger.rsi
   - type: MeleeWeapon
-    range: 1
+    range: 1.25
     soundHit:
       path: /Audio/Effects/demon_attack1.ogg
     damage:
       types:
-        Blunt: 5
+        Slash: 12
     altDisarm: false
     canWideSwing: true
   - type: Destructible
@@ -1101,6 +1257,16 @@
           DemonSoulFragment:
             min: 3
             max: 5
+          MagicInkUzult: # Binding
+            min: 3
+            max: 3
+  - type: MobThresholds
+    thresholds:
+      300: Dead
+  - type: SlowOnDamage
+    speedModifierThresholds:
+      150: 0.7
+      225: 0.5
   - type: Puller
     needsHands: false
     stageChangeCooldown: 0.1
@@ -1140,6 +1306,18 @@
           DemonSoulFragment:
             min: 3
             max: 5
+          PlushieRGBee:
+            min: 1
+            max: 2
+          PlushieBee:
+            min: 1
+            max: 2
+          MagicInkPurpuraatramentum: # Gravity
+            min: 1
+            max: 1
+  - type: MobThresholds
+    thresholds:
+      100: Dead
   - type: Bloodstream
     bloodReferenceSolution:
       reagents:
@@ -1150,7 +1328,7 @@
   - type: TimedSpawner
     prototypes:
     - BeeLaughterDemon
-    intervalSeconds: 3
+    intervalSeconds: 6
     minimumEntitiesSpawned: 5
     maximumEntitiesSpawned: 10
 
@@ -1160,8 +1338,8 @@
   name: demon bee
   components:
   - type: FadingTimedDespawn
-    lifetime: 5
-    fadeOutTime: 5
+    lifetime: 8
+    fadeOutTime: 8
 
 - type: entity
   parent: BaseDemon
@@ -1193,6 +1371,39 @@
           DemonSoulFragment:
             min: 3
             max: 5
+          AnomalyCorePyroclastic:
+            min: 1
+            max: 1
+          MagicInkAsimel: # Fire Aspect
+            min: 1
+            max: 1
+          MagicInkIndothine: # Fire Protection
+            min: 1
+            max: 1
+  - type: MobThresholds
+    thresholds:
+      100: Dead
+  - type: Mutatable
+    maxInstability: 200
+    defaultMutations: # Have to add the others or else heat adaptation just overrides
+      MutationHeatAdaptation: 1
+      MutationSpatialInstability: 0.1
+      MutationAntiGlow: 0.1
+      MutationTelekinesis: 0.1
+      MutationLaserEyes: 0.1
+      MutationOrk: 0.05
+      MutationFierySweat: 0.1
+      MutationSpastic: 0.1
+      MutationTwoLeftFeet: 0.1
+      MutationAntenna: 0.1
+      MutationAdrenalineRush: 0.1
+      MutationDwarfism: 0.1
+      MutationAcromegaly: 0.1
+      MutationGigantism: 0.1
+      MutationInsulated: 0.5
+      MutationPyrokinesis: 0.1
+      MutationCryokinesis: 0.1
+      MutationChameleon: 0.1
   - type: GunRequiresWield
   - type: Gun
     minAngle: 0
@@ -1230,9 +1441,10 @@
     sprite: _Trauma/Mobs/Monsters/Demons/butcher.rsi
   - type: MeleeWeapon
     angle: 45
+    attackRate: 0.75
     range: 2
     soundHit:
-      path: /Audio/Effects/demon_attack1.ogg
+      path: /Audio/_Trauma/Mobs/Bioweapon/clang.ogg
     damage:
       types:
         Slash: 30
@@ -1244,7 +1456,7 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 450
+        damage: 400
       behaviors:
       - !type:GibBehavior
         recursive: false
@@ -1253,6 +1465,25 @@
           DemonSoulFragment:
             min: 4
             max: 6
+          ButcherCleaver:
+            min: 1
+            max: 1
+          MagicInkAshartine: # Sharpness
+            min: 2
+            max: 3
+  - type: MobThresholds
+    thresholds:
+      400: Dead
+  - type: SlowOnDamage
+    speedModifierThresholds:
+      200: 0.7
+      300: 0.5
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2
+    baseSprintSpeed: 3.4
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: FootstepThud
 
 - type: entity
   parent: BaseDemon
@@ -1263,14 +1494,16 @@
   - type: Sprite
     sprite: _Trauma/Mobs/Monsters/Demons/spectre.rsi
   - type: MeleeWeapon
-    range: 2
+    range: 2.5
     soundHit:
-      path: /Audio/Effects/demon_attack1.ogg
+      collection: ShadowDemonPunch
+    animation: WeaponArcShadowClaw
     damage:
       types:
         Cold: 15
+        Asphyxiation: 5
     altDisarm: false
-    canWideSwing: true
+    canWideSwing: false
   - type: Destructible
     thresholds:
     - trigger:
@@ -1284,6 +1517,18 @@
           DemonSoulFragment:
             min: 3
             max: 4
+          Ectoplasm:
+            min: 1
+            max: 1
+          AnomalyCoreIce:
+            min: 1
+            max: 1
+  - type: MobThresholds
+    thresholds:
+      40: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3
+    baseSprintSpeed: 5.2
   - type: Fixtures
     fixtures:
       projectile:
@@ -1328,6 +1573,19 @@
           DemonSoulFragment:
             min: 4
             max: 5
+          FoodMeatDragon:
+            min: 1
+            max: 2
+          MagicInkTerragall: # Rotting
+            min: 1
+            max: 2
+  - type: MobThresholds
+    thresholds:
+      200: Dead
+  - type: SlowOnDamage
+    speedModifierThresholds:
+      100: 0.7
+      150: 0.5
   - type: Devourer
     foodPreferenceWhitelist:
       components:
